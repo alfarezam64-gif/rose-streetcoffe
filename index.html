@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171310" />
+  <meta name="description" content="Jelajahi menu minuman rose_streetcoffe dan pesan langsung melalui WhatsApp." />
+  <title>rose_streetcoffe — Kopi & Minuman</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="top-bar">
+        <a class="brand-wrap" href="#" aria-label="rose_streetcoffe">
+          <img class="brand-mark" src="assets/rose-logo.png" alt="Logo rose_streetcoffe" />
+          <div class="brand">
+              <h1>rose_streetcoffe</h1>
+              <p>Kopi, teh & racikan hangat</p>
+          </div>
+        </a>
+        <nav class="main-nav" aria-label="Navigasi utama">
+            <a href="#home">Beranda</a>
+            <a href="#menuSection">Menu</a>
+            <a href="#categoryTabs">Kategori</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+        <div class="header-actions">
+          <span class="open-status"><span class="status-dot"></span>Buka 19.00–00.00</span>
+            <button class="qr-btn" onclick="openQrModal()"><span aria-hidden="true">▦</span> QR Menu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <img class="hero-background" src="assets/angkringan-hero.png" alt="Suasana rose_streetcoffe pada malam hari" />
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TEMAN CERITA DI SETIAP SUASANA</p>
+        <h2>Nikmati kopi yang <em>menemani cerita.</em></h2>
+        <p class="hero-description">Dari kopi pilihan sampai racikan segar, temukan minuman favorit untuk menemani waktu santaimu.</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#menuSection">Jelajahi Menu <span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary" href="https://wa.me/6283191997433" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menuSection">
+      <div class="menu-heading">
+        <div>
+          <p class="eyebrow menu-eyebrow"><span></span> RACIKAN UNTUKMU</p>
+          <h2>Temukan minuman favoritmu</h2>
+          <p>Pilih yang paling pas untuk menemani harimu.</p>
+        </div>
+        <div class="menu-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="text" id="searchInput" placeholder="Cari kopi, teh, wedang..." oninput="renderMenu()" aria-label="Cari minuman" />
+        </div>
+      </div>
+      <div class="menu-toolbar">
+        <div class="tabs" id="categoryTabs"></div>
+        <span class="menu-count" id="menuCount"></span>
+      </div>
+      <div class="grid" id="menuGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <span>rose_streetcoffe</span>
+      <span>Teman santai, dari sore sampai malam. <a href="https://wa.me/6283191997433" target="_blank" rel="noopener noreferrer">Hubungi kami ↗</a></span>
+    </div>
+  </footer>
+
+  <div class="cart-bar">
+    <div class="cart-summary">
+      <span class="cart-label">Pesanan Anda</span>
+      <strong><span id="cartCount">0 item</span><span class="cart-divider">•</span><span id="cartTotal">Rp 0</span></strong>
+    </div>
+    <button onclick="openCartModal()">Lihat Keranjang <span aria-hidden="true">→</span></button>
+  </div>
+
+  <!-- Modal QR Besar -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Pindai QR Menu Angkringan</h3>
+        <button class="close-btn" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <div class="center-qr">
+        <div id="qrcodeLarge"></div>
+        <p class="qr-url" id="qrUrlLabel"></p>
+        <button class="btn-outline" onclick="window.print()">Cetak QR / Halaman</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Keranjang -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Pesanan Anda</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div class="order-details">
+        <label for="orderNote">Nomor Meja / Catatan</label>
+        <input type="text" id="orderNote" placeholder="Contoh: Meja 04, es tanpa gula" />
+      </div>
+      <button class="wa-btn" onclick="checkoutWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Library QR Code ringan via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
