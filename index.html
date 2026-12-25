@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171310" />
-  <meta name="description" content="Jelajahi menu minuman rose_streetcoffe dan pesan langsung melalui WhatsApp." />
-  <title>rose_streetcoffe — Kopi & Minuman</title>
+  <meta name="theme-color" content="#fff8ed" />
+  <meta name="description" content="Lihat menu Rose Street Coffee dan pesan langsung melalui WhatsApp." />
+  <title>Rose Street Coffee — Menu</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,8 +16,8 @@
         <a class="brand-wrap" href="#" aria-label="rose_streetcoffe">
           <img class="brand-mark" src="assets/rose-logo.png" alt="Logo rose_streetcoffe" />
           <div class="brand">
-              <h1>rose_streetcoffe</h1>
-              <p>Kopi, teh & racikan hangat</p>
+              <h1>ROSE</h1>
+              <p>STREET COFFEE</p>
           </div>
         </a>
         <nav class="main-nav" aria-label="Navigasi utama">
@@ -35,25 +35,12 @@
   </header>
 
   <main class="container" id="home">
-    <section class="hero">
-      <img class="hero-background" src="assets/angkringan-hero.png" alt="Suasana rose_streetcoffe pada malam hari" />
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> TEMAN CERITA DI SETIAP SUASANA</p>
-        <h2>Nikmati kopi yang <em>menemani cerita.</em></h2>
-        <p class="hero-description">Dari kopi pilihan sampai racikan segar, temukan minuman favorit untuk menemani waktu santaimu.</p>
-        <div class="hero-actions">
-          <a class="hero-cta" href="#menuSection">Jelajahi Menu <span aria-hidden="true">↗</span></a>
-          <a class="hero-secondary" href="https://wa.me/6283191997433" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
     <section class="menu-section" id="menuSection">
       <div class="menu-heading">
         <div>
-          <p class="eyebrow menu-eyebrow"><span></span> RACIKAN UNTUKMU</p>
-          <h2>Temukan minuman favoritmu</h2>
-          <p>Pilih yang paling pas untuk menemani harimu.</p>
+          <p class="eyebrow menu-eyebrow"><span></span> ROSE STREET COFFEE</p>
+          <h2>Daftar Menu</h2>
+          <p>Pilih menu favoritmu, lalu pesan melalui WhatsApp.</p>
         </div>
         <div class="menu-search">
           <span aria-hidden="true">⌕</span>
@@ -71,7 +58,18 @@
   <footer class="site-footer" id="contact">
     <div class="container">
       <span>rose_streetcoffe</span>
-      <span>Teman santai, dari sore sampai malam. <a href="https://wa.me/6283191997433" target="_blank" rel="noopener noreferrer">Hubungi kami ↗</a></span>
+      <div class="footer-contact">
+        <span>Teman santai, malam hari kamu.</span>
+        <span class="footer-contact-label">Hubungi kami</span>
+        <a class="instagram-link" href="https://www.instagram.com/rose_streetcoffe/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram rose_streetcoffe">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
+          </svg>
+          <span>rose_streetcoffe</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -108,7 +106,7 @@
       <div id="cartItemsList"></div>
       <div class="order-details">
         <label for="orderNote">Nomor Meja / Catatan</label>
-        <input type="text" id="orderNote" placeholder="Contoh: Meja 04, es tanpa gula" />
+        <input type="text" id="orderNote" placeholder="Contoh: Meja 04, atas nama, es tanpa gula" />
       </div>
       <button class="wa-btn" onclick="checkoutWhatsApp()">Kirim Pesanan ke WhatsApp</button>
     </div>
