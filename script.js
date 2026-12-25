@@ -55,12 +55,13 @@
     const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
 
     function initQR() {
-      new QRCode(document.getElementById("qrcodeLarge"), {
+      const qrContainer = document.getElementById("qrcodeLarge");
+      new QRCode(qrContainer, {
         text: CATALOG_URL,
         width: 210,
         height: 210
       });
-      document.getElementById("qrUrlLabel").textContent = CATALOG_URL;
+      qrContainer.removeAttribute("title");
     }
 
     function renderTabs() {
@@ -196,7 +197,7 @@
         return;
       }
       const note = document.getElementById("orderNote").value.trim();
-      let lines = ["Halo rose_streetcoffe, saya mau pesan:"];
+      let lines = ["Halo rose_streetcoffee, saya mau pesan:"];
       let total = 0;
 
       entries.forEach(([id, qty]) => {

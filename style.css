@@ -1132,7 +1132,10 @@
         radial-gradient(ellipse at 98% 20%, rgba(234, 178, 173, 0.22), transparent 19rem),
         radial-gradient(ellipse at 8% 95%, rgba(234, 178, 173, 0.2), transparent 20rem),
         var(--bg);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     .container { width: min(100% - 36px, 980px); max-width: 980px; }
     .site-header {
@@ -1169,7 +1172,7 @@
     }
     .brand h1 {
       color: var(--primary);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: inherit;
       font-size: 2rem;
       line-height: 1;
       letter-spacing: 0.02em;
@@ -1205,7 +1208,7 @@
     .menu-heading h2 {
       margin-top: 5px;
       color: var(--primary-dark);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: inherit;
       font-size: clamp(1.7rem, 3vw, 2.2rem);
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -1247,7 +1250,7 @@
       padding-bottom: 4px;
       color: var(--primary-dark);
       border-bottom: 1px solid #e8d4ca;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: inherit;
       font-size: 1rem;
       font-weight: 800;
       letter-spacing: 0.1em;
@@ -1264,9 +1267,10 @@
       border-bottom: 1px dotted rgba(112, 43, 59, 0.17);
     }
     .menu-item-info { min-width: 0; }
-    .menu-name { display: block; color: #492d2b; font-size: 0.91rem; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+    .menu-name { display: block; color: #492d2b; font-size: 0.91rem; font-weight: 600; line-height: 1.35; text-transform: uppercase; }
     .menu-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.66rem; line-height: 1.2; text-transform: uppercase; }
-    .price { color: #492d2b; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+    .price { color: #492d2b; font-size: 0.9rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .qr-btn, .tab, .add-btn, .cart-bar button, .modal button, .menu-search input, .order-details input { font-family: inherit; }
     .add-btn {
       width: 28px;
       height: 27px;
@@ -1308,6 +1312,9 @@
     .cart-bar button:hover { color: #702b3b; background: #f8e4d8; }
     .modal { color: var(--text); border-color: var(--border); background: var(--surface); }
     .modal-head h3, .order-details label { color: var(--text); }
+    #qrModal .modal-head { position: relative; justify-content: center; }
+    #qrModal .modal-head h3 { text-align: center; }
+    #qrModal .close-btn { position: absolute; right: 0; }
     .close-btn { color: var(--primary-dark); background: #f6e8df; }
     .cart-item { border-color: var(--border); }
     .qty-controls button { color: var(--primary-dark); border-color: var(--border); background: var(--surface); }
@@ -1329,10 +1336,10 @@
       .menu-heading h2 { font-size: 1.65rem; }
       .menu-heading > div:first-child > p:last-child { font-size: 0.76rem; }
       .menu-search { position: static; width: 100%; }
-      .menu-toolbar { align-items: end; gap: 7px; }
-      .tabs { overflow-x: auto; }
+      .menu-toolbar { display: block; }
+      .tabs { flex-wrap: wrap; overflow: visible; gap: 4px; padding-bottom: 7px; }
       .tab { flex: 0 0 auto; padding: 7px 9px; font-size: 0.69rem; }
-      .menu-count { font-size: 0.64rem; }
+      .menu-count { display: block; padding-bottom: 8px; font-size: 0.7rem; text-align: right; }
       #menuGrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .menu-column { display: contents; }
       .menu-category { order: 0; margin-bottom: 16px; }
@@ -1342,9 +1349,10 @@
       .menu-category[data-category="Special Matcha"] { order: 4; }
       .menu-category[data-category="Mocktail"] { order: 5; }
       .menu-category h3 { font-size: 0.95rem; }
-      .menu-item { min-height: 37px; }
-      .menu-name, .price { font-size: 0.82rem; }
-      .menu-item small { font-size: 0.61rem; }
+      .menu-item { min-height: 42px; }
+      .menu-name, .price { font-size: 0.88rem; }
+      .menu-item small { font-size: 0.7rem; }
+      .add-btn { width: 32px; height: 32px; }
       .site-footer .container { flex-direction: column; gap: 5px; }
       .cart-bar { bottom: 9px; width: calc(100% - 18px); padding: 8px 9px 8px 12px; }
       .cart-bar button { padding: 9px 11px; font-size: 0.73rem; }
@@ -1352,5 +1360,5 @@
     @media (max-width: 380px) {
       .site-header::before, .site-header::after { font-size: 1.3rem; }
       .menu-item { grid-template-columns: minmax(0, 1fr) auto 30px; gap: 6px; }
-      .menu-name, .price { font-size: 0.75rem; }
+      .menu-name, .price { font-size: 0.84rem; }
     }
