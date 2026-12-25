@@ -104,8 +104,13 @@
       </div>
       <div id="cartItemsList"></div>
       <div class="order-details">
-        <label for="orderNote">Nomor Meja / Catatan</label>
-        <input type="text" id="orderNote" placeholder="Contoh: Meja 04, atas nama, es tanpa gula" />
+        <label for="tableNumber">Nomor Meja (wajib)</label>
+        <input type="text" id="tableNumber" placeholder="Contoh: 04" required />
+        <label for="customerName">Atas Nama (wajib)</label>
+        <input type="text" id="customerName" placeholder="Nama pemesan" autocomplete="name" required />
+        <label for="orderNote">Catatan Pesanan (opsional)</label>
+        <input type="text" id="orderNote" placeholder="Contoh: es tanpa gula" />
+        <p class="form-error" id="orderValidationMessage" role="alert" hidden></p>
       </div>
       <button class="wa-btn" onclick="checkoutWhatsApp()">Kirim Pesanan ke WhatsApp</button>
     </div>

@@ -196,8 +196,28 @@
         alert("Tambahkan minimal 1 menu terlebih dahulu.");
         return;
       }
+      const tableNumberInput = document.getElementById("tableNumber");
+      const customerNameInput = document.getElementById("customerName");
+      const tableNumber = tableNumberInput.value.trim();
+      const customerName = customerNameInput.value.trim();
+      const validationMessage = document.getElementById("orderValidationMessage");
+      const missingFields = [];
+      if (!tableNumber) missingFields.push("nomor meja");
+      if (!customerName) missingFields.push("nama pemesan");
+      if (missingFields.length) {
+        validationMessage.textContent = `Silakan isi ${missingFields.join(" dan ")} terlebih dahulu.`;
+        validationMessage.hidden = false;
+        (tableNumber ? customerNameInput : tableNumberInput).focus();
+        return;
+      }
+      validationMessage.hidden = true;
+
       const note = document.getElementById("orderNote").value.trim();
-      let lines = ["Halo rose_streetcoffee, saya mau pesan:"];
+      let lines = [
+        "Halo rose_streetcoffee, saya mau pesan:",
+        `Nomor meja: ${tableNumber}`,
+        `Atas nama: ${customerName}`
+      ];
       let total = 0;
 
       entries.forEach(([id, qty]) => {
@@ -208,7 +228,7 @@
       });
 
       lines.push(`Total: *${formatRp(total)}*`);
-      if (note) lines.push(`Catatan/Meja: ${note}`);
+      if (note) lines.push(`Catatan: ${note}`);
 
       const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");

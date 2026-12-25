@@ -1333,6 +1333,9 @@
     .cart-item { border-color: var(--border); }
     .qty-controls button { color: var(--primary-dark); border-color: var(--border); background: var(--surface); }
     .order-details input { color: var(--text); border-color: var(--border); background: #fffdf8; }
+    .order-details label { display: block; }
+    .order-details label:not(:first-child) { margin-top: 12px; }
+    .form-error { margin-top: 8px; color: #a52e43; font-size: 0.82rem; font-weight: 650; }
     .empty-cart, .item-subtotal, .qr-url { color: var(--muted); }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
