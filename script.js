@@ -58,8 +58,8 @@
       const qrContainer = document.getElementById("qrcodeLarge");
       new QRCode(qrContainer, {
         text: CATALOG_URL,
-        width: 210,
-        height: 210
+        width: 240,
+        height: 240
       });
       qrContainer.removeAttribute("title");
     }

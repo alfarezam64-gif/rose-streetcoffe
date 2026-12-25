@@ -1214,7 +1214,7 @@
       letter-spacing: 0.02em;
       text-transform: uppercase;
     }
-    .menu-heading > div:first-child > p:last-child { color: var(--muted); }
+    .menu-heading > div:first-child > p:last-child { color: var(--primary-dark); font-weight: 700; }
     .menu-search {
       position: absolute;
       right: max(18px, calc((100vw - 940px) / 2));
@@ -1315,6 +1315,20 @@
     #qrModal .modal-head { position: relative; justify-content: center; }
     #qrModal .modal-head h3 { text-align: center; }
     #qrModal .close-btn { position: absolute; right: 0; }
+    .center-qr #qrcodeLarge {
+      display: block;
+      padding: 32px;
+      border-radius: 12px;
+      background: #fff;
+      line-height: 0;
+    }
+    @media (max-width: 480px) {
+      .center-qr #qrcodeLarge canvas,
+      .center-qr #qrcodeLarge img {
+        width: min(240px, calc(100vw - 152px));
+        height: auto;
+      }
+    }
     .close-btn { color: var(--primary-dark); background: #f6e8df; }
     .cart-item { border-color: var(--border); }
     .qty-controls button { color: var(--primary-dark); border-color: var(--border); background: var(--surface); }
