@@ -1267,19 +1267,22 @@
       border-bottom: 1px dotted rgba(112, 43, 59, 0.17);
     }
     .menu-item-info { min-width: 0; }
+    .menu-product { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 7px; }
+    .menu-name-group { min-width: 0; flex: 1; }
     .menu-name { display: block; color: #492d2b; font-size: 0.91rem; font-weight: 600; line-height: 1.35; text-transform: uppercase; }
     .menu-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.66rem; line-height: 1.2; text-transform: uppercase; }
-    .temperature-options { display: flex; gap: 5px; margin-top: 5px; }
+    .temperature-options { display: flex; flex: 0 0 auto; gap: 4px; }
     .temperature-option {
-      padding: 2px 8px;
+      min-height: 30px;
+      padding: 0 7px;
       color: var(--primary-dark);
       border: 1px solid #ead9cd;
       border-radius: 999px;
       background: rgba(255, 250, 242, 0.72);
       font: inherit;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1;
       cursor: pointer;
       transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
@@ -1386,13 +1389,19 @@
       .menu-item { min-height: 42px; }
       .menu-name, .price { font-size: 0.88rem; }
       .menu-item small { font-size: 0.7rem; }
+      .menu-product { gap: 5px; }
+      .temperature-options { gap: 3px; }
+      .temperature-option { min-height: 32px; padding-inline: 6px; font-size: 0.6rem; }
       .add-btn { width: 32px; height: 32px; }
       .site-footer .container { flex-direction: column; gap: 5px; }
-      .cart-bar { bottom: 9px; width: calc(100% - 18px); padding: 8px 9px 8px 12px; }
+      body { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+      .cart-bar { bottom: calc(9px + env(safe-area-inset-bottom, 0px)); width: calc(100% - 18px); padding: 8px 9px 8px 12px; }
       .cart-bar button { padding: 9px 11px; font-size: 0.73rem; }
     }
     @media (max-width: 380px) {
       .site-header::before, .site-header::after { font-size: 1.3rem; }
-      .menu-item { grid-template-columns: minmax(0, 1fr) auto 30px; gap: 6px; }
-      .menu-name, .price { font-size: 0.84rem; }
+      .menu-item { grid-template-columns: minmax(0, 1fr) auto 30px; gap: 5px; }
+      .menu-name { font-size: 0.8rem; }
+      .price { font-size: 0.76rem; }
+      .temperature-option { min-height: 30px; padding-inline: 5px; font-size: 0.56rem; }
     }

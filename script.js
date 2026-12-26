@@ -54,7 +54,7 @@
     let selectedTemperatures = {};
 
     const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
-    const hasTemperatureChoice = (item) => item.cat !== "Mocktail" && item.id !== 24;
+    const hasTemperatureChoice = (item) => item.id !== 24;
     const getCartItem = (key) => {
       const [id, temperature] = key.split("|");
       return { item: MENUS.find(menu => menu.id === Number(id)), temperature };
@@ -115,20 +115,24 @@
               ${items.map(item => `
                 <li class="menu-item" data-menu-id="${item.id}">
                   <div class="menu-item-info">
-                    <span class="menu-name">${item.name}</span>
-                    ${item.note ? `<small>${item.note}</small>` : ""}
-                    ${hasTemperatureChoice(item) ? `
-                      <div class="temperature-options" role="group" aria-label="Pilih suhu ${item.name}">
-                        ${["Ice", "Hot"].map(temperature => `
-                          <button
-                            class="temperature-option ${(selectedTemperatures[item.id] || "Ice") === temperature ? "active" : ""}"
-                            type="button"
-                            aria-pressed="${(selectedTemperatures[item.id] || "Ice") === temperature}"
-                            onclick="selectTemperature(${item.id}, '${temperature}')"
-                          >${temperature === "Ice" ? "❄" : "♨"} ${temperature}</button>
-                        `).join("")}
+                    <div class="menu-product">
+                      <div class="menu-name-group">
+                        <span class="menu-name">${item.name}</span>
+                        ${item.note ? `<small>${item.note}</small>` : ""}
                       </div>
-                    ` : ""}
+                      ${hasTemperatureChoice(item) ? `
+                        <div class="temperature-options" role="group" aria-label="Pilih suhu ${item.name}">
+                          ${["Ice", "Hot"].map(temperature => `
+                            <button
+                              class="temperature-option ${(selectedTemperatures[item.id] || "Ice") === temperature ? "active" : ""}"
+                              type="button"
+                              aria-pressed="${(selectedTemperatures[item.id] || "Ice") === temperature}"
+                              onclick="selectTemperature(${item.id}, '${temperature}')"
+                            >${temperature === "Ice" ? "❄" : "♨"} ${temperature}</button>
+                          `).join("")}
+                        </div>
+                      ` : ""}
+                    </div>
                   </div>
                   <span class="price">${formatRp(item.price)}</span>
                   <button class="add-btn" onclick="addToCart(${item.id}, '${hasTemperatureChoice(item) ? (selectedTemperatures[item.id] || "Ice") : ""}')" aria-label="Tambah ${item.name}${hasTemperatureChoice(item) ? ` ${selectedTemperatures[item.id] || "Ice"}` : ""} ke pesanan">+</button>
@@ -154,7 +158,10 @@
         button.classList.toggle("active", isSelected);
         button.setAttribute("aria-pressed", String(isSelected));
       });
-      menuItem.querySelector(".add-btn").setAttribute("aria-label", `Tambah ${MENUS.find(item => item.id === id).name} ${temperature} ke pesanan`);
+      const itemName = MENUS.find(item => item.id === id).name;
+      const addButton = menuItem.querySelector(".add-btn");
+      addButton.setAttribute("aria-label", `Tambah ${itemName} ${temperature} ke pesanan`);
+      addButton.setAttribute("onclick", `addToCart(${id}, '${temperature}')`);
     }
 
     function addToCart(id, temperature = "") {
@@ -244,7 +251,6 @@
       }
       validationMessage.hidden = true;
 
-      const note = document.getElementById("orderNote").value.trim();
       let lines = [
         "Halo rose_streetcoffee, saya mau pesan:",
         `Nomor meja: ${tableNumber}`,
@@ -261,7 +267,6 @@
       });
 
       lines.push(`Total: *${formatRp(total)}*`);
-      if (note) lines.push(`Catatan: ${note}`);
 
       const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
