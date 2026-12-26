@@ -1,317 +1,123 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio |Muhammad Alfareza</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome untuk Ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8ed" />
+  <meta name="description" content="Lihat menu Rose Street Coffee dan pesan langsung melalui WhatsApp." />
+  <title>Rose Street Coffee — Menu</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- Navigasi Atas -->
-    <header>
-        <a href="#home" class="logo">
-            <i class="fab fa-node-js"></i> REZA
+  <header class="site-header">
+    <div class="container">
+      <div class="top-bar">
+        <a class="brand-wrap" href="#" aria-label="rose_streetcoffee">
+          <img class="brand-mark" src="assets/rose-logo.png" alt="Logo rose_streetcoffee" />
+          <div class="brand">
+              <h1>ROSE</h1>
+              <p>STREET COFFEE</p>
+          </div>
         </a>
-
-        <nav class="navbar">
-            <ul>
-                <li><a class="active" href="#home">Beranda</a></li>
-                <li><a href="#about">Tentang</a></li>
-                <li><a href="#skills">Keahlian</a></li>
-                <li><a href="#education">Pendidikan</a></li>
-                <li><a href="#experience">Pengalaman</a></li>
-                <li><a href="#contact">Kontak</a></li>
-            </ul>
+        <nav class="main-nav" aria-label="Navigasi utama">
+            <a href="#home">Beranda</a>
+            <a href="#menuSection">Menu</a>
+            <a href="#categoryTabs">Kategori</a>
+            <a href="#contact">Kontak</a>
         </nav>
-    </header>
-
-    <!-- Bagian Utama (Hero) -->
-    <section class="home" id="home">
-        <div id="particles-js"></div>
-
-        <div class="content">
-            <h2>Halo Semua,<br>Saya <span>MUHAMMAD ALFAREZA</span></h2>
-            <p class="profile-meta">NIM 2403311779 &bull; Universitas Satya Terra Bhinneka</p>
-            <p>Saya Tertarik Pada <span class="typing-text"></span></p>
-            
-            <a href="#about" class="btn">
-                <span>Tentang Saya</span>
-                <i class="fas fa-arrow-circle-down"></i>
-            </a>
-
+        <div class="header-actions">
+          <span class="open-status"><span class="status-dot"></span>Buka 19.00–00.00</span>
+            <button class="qr-btn" onclick="openQrModal()"><span aria-hidden="true">▦</span> QR Menu</button>
         </div>
+      </div>
+    </div>
+  </header>
 
-        <div class="image">
-            <div class="avatar-circle">
-                <img src="foto-muhammad-alfareza.jpeg" alt="Foto Muhammad Alfareza">
-            </div>
+  <main class="container" id="home">
+    <section class="menu-section" id="menuSection">
+      <div class="menu-heading">
+        <div>
+          <p class="eyebrow menu-eyebrow"><span></span> ROSE STREET COFFEE</p>
+          <h2>Daftar Menu</h2>
+          <p>Pilih menu favoritmu, lalu pesan melalui WhatsApp.</p>
         </div>
+        <div class="menu-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="text" id="searchInput" placeholder="Cari Pesanan Anda..." oninput="renderMenu()" aria-label="Cari minuman" />
+        </div>
+      </div>
+      <div class="menu-toolbar">
+        <div class="tabs" id="categoryTabs"></div>
+        <span class="menu-count" id="menuCount"></span>
+      </div>
+      <div class="grid" id="menuGrid"></div>
     </section>
+  </main>
 
-    <section class="about" id="about">
-        <div class="about-container">
-            <div class="about-heading">
-                <span class="section-label">Tentang Saya</span>
-                <h2>Mengenal Saya Lebih Dekat</h2>
-            </div>
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <span>rose_streetcoffee</span>
+      <div class="footer-contact">
+        <span>Teman santai, malam hari kamu.</span>
+        <span class="footer-contact-label">Hubungi kami</span>
+        <a class="instagram-link" href="https://www.instagram.com/rose_streetcoffee/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram rose_streetcoffee">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
+          </svg>
+          <span>rose_streetcoffee</span>
+        </a>
+      </div>
+    </div>
+  </footer>
 
-            <div class="about-content">
-                <div class="about-icon" aria-hidden="true">
-                    <i class="fas fa-user-graduate"></i>
-                </div>
-                <div class="about-text">
-                    <h3>Halo, saya Muhammad Alfareza</h3>
-                    <p>
-                        Saya mahasiswa Universitas Satya Terra Bhinneka dengan NIM 2403311779.
-                        Saya senang mempelajari hal-hal baru dan mengembangkan kemampuan,
-                        terutama di bidang teknologi dan pengembangan web. Bagi saya, masa
-                        kuliah adalah kesempatan untuk memperluas wawasan, mencoba
-                        pengalaman baru, dan mempersiapkan diri menghadapi dunia profesional.
-                    </p>
-                    <p>
-                        Saya berusaha menjadi pribadi yang disiplin, bertanggung jawab, dan
-                        terbuka terhadap masukan. Saya juga senang bekerja sama dalam tim
-                        maupun mengerjakan sesuatu secara mandiri. Saat ini, saya terus
-                        belajar melalui materi perkuliahan dan proyek-proyek kecil agar
-                        dapat meningkatkan keterampilan serta menghasilkan karya yang
-                        bermanfaat.
-                    </p>
-                </div>
-            </div>
+  <div class="cart-bar">
+    <div class="cart-summary">
+      <span class="cart-label">Pesanan Anda</span>
+      <strong><span id="cartCount">0 item</span><span class="cart-divider">•</span><span id="cartTotal">Rp 0</span></strong>
+    </div>
+    <button onclick="openCartModal()">Lihat Keranjang <span aria-hidden="true">→</span></button>
+  </div>
 
-            <div class="about-highlights">
-                <article class="about-card">
-                    <i class="fas fa-book-open" aria-hidden="true"></i>
-                    <h3>Terus Belajar</h3>
-                    <p>Selalu ingin menambah wawasan dan mengembangkan kemampuan baru.</p>
-                </article>
-                <article class="about-card">
-                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
-                    <h3>Senang Berkarya</h3>
-                    <p>Menerapkan hal yang dipelajari melalui latihan dan proyek.</p>
-                </article>
-                <article class="about-card">
-                    <i class="fas fa-people-group" aria-hidden="true"></i>
-                    <h3>Kolaboratif</h3>
-                    <p>Terbuka untuk berdiskusi, bekerja sama, dan menerima masukan.</p>
-                </article>
-            </div>
-        </div>
-    </section>
+  <!-- Modal QR Besar -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>QR Menu</h3>
+        <button class="close-btn" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <div class="center-qr">
+        <div id="qrcodeLarge" role="img" aria-label="QR Menu"></div>
+        <button class="btn-outline" onclick="window.print()">Cetak QR / Halaman</button>
+      </div>
+    </div>
+  </div>
 
-    <section class="skills" id="skills">
-        <div class="skills-container">
-            <div class="skills-heading">
-                <span class="section-label">Keahlian</span>
-                <h2>Kemampuan yang Saya Kembangkan</h2>
-                <p>
-                    Beberapa kemampuan yang saya gunakan dan terus kembangkan selama
-                    menjalani perkuliahan.
-                </p>
-            </div>
+  <!-- Modal Keranjang -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Pesanan Anda</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div class="order-details">
+        <label for="tableNumber">Nomor Meja (wajib)</label>
+        <input type="text" id="tableNumber" placeholder="Contoh: 04" required />
+        <label for="customerName">Atas Nama (wajib)</label>
+        <input type="text" id="customerName" placeholder="Nama pemesan" autocomplete="name" required />
+        <label for="orderNote">Catatan Pesanan (opsional)</label>
+        <input type="text" id="orderNote" placeholder="Contoh: es tanpa gula" />
+        <p class="form-error" id="orderValidationMessage" role="alert" hidden></p>
+      </div>
+      <button class="wa-btn" onclick="checkoutWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+    </div>
+  </div>
 
-            <div class="skills-grid">
-                <article class="skill-card">
-                    <i class="fas fa-robot" aria-hidden="true"></i>
-                    <h3>Mahir Menggunakan AI</h3>
-                    <p>
-                        Menggunakan AI untuk membantu mencari ide, memahami materi,
-                        merangkum informasi, dan mendukung penyelesaian tugas. Saya tetap
-                        memeriksa hasilnya agar sesuai dan dapat dipertanggungjawabkan.
-                    </p>
-                </article>
-                <article class="skill-card">
-                    <i class="fas fa-clock" aria-hidden="true"></i>
-                    <h3>Manajemen Waktu</h3>
-                    <p>Mengatur jadwal kuliah, tugas, dan kegiatan agar lebih terencana.</p>
-                </article>
-                <article class="skill-card">
-                    <i class="fas fa-people-group" aria-hidden="true"></i>
-                    <h3>Kerja Sama Tim</h3>
-                    <p>Berdiskusi, berbagi tanggung jawab, dan bekerja sama dalam kelompok.</p>
-                </article>
-                <article class="skill-card">
-                    <i class="fas fa-comments" aria-hidden="true"></i>
-                    <h3>Komunikasi</h3>
-                    <p>Menyampaikan ide dan informasi dengan jelas serta terbuka pada masukan.</p>
-                </article>
-                <article class="skill-card">
-                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                    <h3>Riset dan Berpikir Kritis</h3>
-                    <p>Mencari referensi, memahami informasi, dan mempertimbangkan solusi.</p>
-                </article>
-                <article class="skill-card">
-                    <i class="fas fa-laptop-code" aria-hidden="true"></i>
-                    <h3>Literasi Digital</h3>
-                    <p>Memanfaatkan teknologi digital untuk belajar dan mengerjakan tugas.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="education" id="education">
-        <div class="education-container">
-            <div class="education-heading">
-                <span class="section-label">Pendidikan</span>
-                <h2>Jejak Pendidikan Saya</h2>
-                <p>
-                    Setiap jenjang menjadi bagian berharga dalam perjalanan belajar,
-                    membentuk rasa ingin tahu, kedisiplinan, dan semangat untuk terus maju.
-                </p>
-            </div>
-
-            <div class="education-grid">
-                <article class="education-card">
-                    <span class="education-level">Sekolah Dasar</span>
-                    <div class="education-icon" aria-hidden="true">
-                        <i class="fas fa-school"></i>
-                    </div>
-                    <h3>SD 101884</h3>
-                    <p>
-                        Awal perjalanan pendidikan saya, tempat membangun dasar ilmu,
-                        rasa ingin tahu, dan kebiasaan untuk terus belajar.
-                    </p>
-                </article>
-                <article class="education-card">
-                    <span class="education-level">Sekolah Menengah Pertama</span>
-                    <div class="education-icon" aria-hidden="true">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-                    <h3>SMP Negeri 2 Tanjung Morawa</h3>
-                    <p>
-                        Masa untuk memperluas wawasan, melatih kedisiplinan, dan belajar
-                        beradaptasi dengan berbagai pengalaman baru.
-                    </p>
-                </article>
-                <article class="education-card">
-                    <span class="education-level">Sekolah Menengah Atas</span>
-                    <div class="education-icon" aria-hidden="true">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>SMA Negeri 2 Tanjung Morawa</h3>
-                    <p>
-                        Saya belajar menjadi lebih mandiri, mengembangkan potensi diri,
-                        dan mempersiapkan langkah menuju pendidikan tinggi.
-                    </p>
-                </article>
-                <article class="education-card">
-                    <span class="education-level">Perguruan Tinggi</span>
-                    <div class="education-icon" aria-hidden="true">
-                        <i class="fas fa-user-graduate"></i>
-                    </div>
-                    <h3>Universitas Satya Terra Bhinneka</h3>
-                    <p>
-                        Saat ini saya melanjutkan perjalanan belajar, memperdalam
-                        pengetahuan, dan mempersiapkan diri menghadapi dunia profesional.
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="experience" id="experience">
-        <div class="experience-container">
-            <div class="experience-heading">
-                <span class="section-label">Pengalaman</span>
-                <h2>Pengalaman Saya sebagai Mahasiswa</h2>
-                <p>
-                    Bagi saya, masa kuliah adalah kesempatan untuk belajar melalui teori
-                    sekaligus pengalaman. Setiap tugas dan proses menjadi bekal untuk
-                    berkembang lebih percaya diri dan bertanggung jawab.
-                </p>
-            </div>
-
-            <div class="experience-grid">
-                <article class="experience-card">
-                    <div class="experience-icon" aria-hidden="true">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-                    <h3>Proses Pembelajaran</h3>
-                    <p>
-                        Mengikuti kegiatan perkuliahan, mempelajari hal baru, dan berusaha
-                        menerapkan ilmu yang didapat untuk menambah wawasan.
-                    </p>
-                </article>
-                <article class="experience-card">
-                    <div class="experience-icon" aria-hidden="true">
-                        <i class="fas fa-people-group"></i>
-                    </div>
-                    <h3>Tugas dan Kolaborasi</h3>
-                    <p>
-                        Mengerjakan tugas individu maupun kelompok, bertukar ide, membagi
-                        tanggung jawab, dan menyelesaikan pekerjaan bersama.
-                    </p>
-                </article>
-                <article class="experience-card">
-                    <div class="experience-icon" aria-hidden="true">
-                        <i class="fas fa-person-chalkboard"></i>
-                    </div>
-                    <h3>Presentasi dan Komunikasi</h3>
-                    <p>
-                        Berlatih menyusun materi, menyampaikan gagasan dengan jelas, dan
-                        membangun rasa percaya diri saat berdiskusi atau presentasi.
-                    </p>
-                </article>
-                <article class="experience-card">
-                    <div class="experience-icon" aria-hidden="true">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3>Belajar Mandiri</h3>
-                    <p>
-                        Mengembangkan diri di luar kelas dengan mencari referensi,
-                        mengeksplorasi teknologi, dan terus meningkatkan kemampuan.
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <div class="contact-container">
-            <div class="contact-heading">
-                <span class="section-label">Kontak</span>
-                <h2>Mari Terhubung</h2>
-                <p>
-                    Punya pertanyaan atau ingin berdiskusi? Silakan hubungi saya melalui
-                    salah satu kontak berikut.
-                </p>
-            </div>
-
-            <div class="contact-grid">
-                <a class="contact-card" href="mailto:alfarezam64@gmial.com">
-                    <span class="contact-icon" aria-hidden="true">
-                        <i class="fas fa-envelope"></i>
-                    </span>
-                    <span class="contact-label">Email</span>
-                    <span class="contact-value">alfarezam64@gmial.com</span>
-                </a>
-                <a class="contact-card" href="https://wa.me/6283191997433" target="_blank" rel="noopener noreferrer">
-                    <span class="contact-icon" aria-hidden="true">
-                        <i class="fab fa-whatsapp"></i>
-                    </span>
-                    <span class="contact-label">WhatsApp</span>
-                    <span class="contact-value">0831 9199 7433</span>
-                </a>
-                <a class="contact-card" href="https://www.instagram.com/mhmdalfarezaa__/" target="_blank" rel="noopener noreferrer">
-                    <span class="contact-icon" aria-hidden="true">
-                        <i class="fab fa-instagram"></i>
-                    </span>
-                    <span class="contact-label">Instagram</span>
-                    <span class="contact-value">@mhmdalfarezaa__</span>
-                </a>
-            </div>
-        </div>
-    </section>  
-
-    <!-- Library JavaScript untuk Efek Mengetik & Latar Belakang Partikel -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-    <script src="script.js"></script>
+  <!-- Library QR Code ringan via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
