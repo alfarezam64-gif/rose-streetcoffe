@@ -249,24 +249,43 @@
         (tableNumber ? customerNameInput : tableNumberInput).focus();
         return;
       }
+      if (!/^[0-9]+$/.test(tableNumber)) {
+        validationMessage.textContent = "Nomor meja hanya boleh berisi angka.";
+        validationMessage.hidden = false;
+        tableNumberInput.focus();
+        return;
+      }
+      if (!/^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u.test(customerName)) {
+        validationMessage.textContent = "Nama pemesan hanya boleh berisi huruf, spasi, tanda hubung, atau apostrof.";
+        validationMessage.hidden = false;
+        customerNameInput.focus();
+        return;
+      }
       validationMessage.hidden = true;
 
       let lines = [
-        "Halo rose_streetcoffee, saya mau pesan:",
-        `Nomor meja: ${tableNumber}`,
-        `Atas nama: ${customerName}`
+        "*PESANAN ROSE STREET COFFEE*",
+        `Nomor meja : ${tableNumber}`,
+        `Atas nama   : ${customerName}`,
+        "",
+        "*DETAIL PESANAN*"
       ];
-      let total = 0;
+      let total = 0, itemNumber = 0;
 
       entries.forEach(([key, qty]) => {
         const { item, temperature } = getCartItem(key);
         if (!item) return;
         const sub = item.price * qty;
         total += sub;
-        lines.push(`- ${item.name}${temperature ? ` (${temperature})` : ""} x${qty} (${formatRp(sub)})`);
+        itemNumber += 1;
+        const itemNumberLabel = `${itemNumber}.`;
+        const indent = "\u00A0".repeat(itemNumberLabel.length + 3);
+        lines.push(`${itemNumberLabel}\u200B ${item.name.toUpperCase()}${temperature ? ` (${temperature.toUpperCase()})` : ""} x ${qty}`);
+        lines.push(`${indent}subtotal  : ${formatRp(sub)}`);
       });
 
-      lines.push(`Total: *${formatRp(total)}*`);
+      lines.push("------------------------------");
+      lines.push(`*TOTAL: ${formatRp(total)}*`);
 
       const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
