@@ -1,240 +1,59 @@
-// Ganti nomor WA (format 628xxxx) dan URL katalog sesuai toko Anda
-    const WA_NUMBER = "6283191997433";
-    const CATALOG_URL = "https://rose-streetcoffe.vercel.app";
-
-    const MENUS = [
-      { id: 1, name: "Americano", cat: "Coffee", price: 15000 },
-      { id: 2, name: "Amer Peach", cat: "Coffee", price: 18000 },
-      { id: 3, name: "Amer Lemon", cat: "Coffee", price: 18000 },
-      { id: 4, name: "Sanger", cat: "Coffee", price: 20000 },
-      { id: 5, name: "Cafe Latte", cat: "Coffee", price: 20000, note: "Tambah gula / non gula" },
-      { id: 6, name: "Coffee Pandan", cat: "Coffee", price: 22000 },
-      { id: 7, name: "Coffee Rose", cat: "Coffee", price: 22000 },
-      { id: 8, name: "Cappuccino", cat: "Coffee", price: 20000 },
-      { id: 9, name: "Kopsuren", cat: "Coffee", price: 22000 },
-      { id: 10, name: "Butterscotch", cat: "Coffee", price: 28000 },
-      { id: 11, name: "Spanish Latte", cat: "Coffee", price: 20000 },
-      { id: 12, name: "Salted Caramel", cat: "Coffee", price: 26000 },
-      { id: 13, name: "Peanut Butter", cat: "Coffee", price: 26000 },
-      { id: 14, name: "Vanilla Latte", cat: "Coffee", price: 22000 },
-      { id: 15, name: "Hazelnut Latte", cat: "Coffee", price: 22000 },
-      { id: 16, name: "Mocachino", cat: "Coffee", price: 20000 },
-      { id: 17, name: "Merryberry", cat: "Coffee", price: 18000 },
-      { id: 18, name: "Mountblanc", cat: "Mocktail", price: 22000 },
-      { id: 19, name: "Chocolate", cat: "Non-Coffee", price: 20000 },
-      { id: 20, name: "Taro", cat: "Non-Coffee", price: 18000 },
-      { id: 21, name: "Red Velvet", cat: "Non-Coffee", price: 18000 },
-      { id: 22, name: "Hazelnut", cat: "Non-Coffee", price: 18000 },
-      { id: 23, name: "Creamy Rose", cat: "Non-Coffee", price: 22000 },
-      { id: 24, name: "Ice Tea", cat: "Tea", price: 10000 },
-      { id: 25, name: "Lemon Tea", cat: "Tea", price: 18000 },
-      { id: 26, name: "Peach Tea", cat: "Tea", price: 18000 },
-      { id: 27, name: "Lychee Tea", cat: "Tea", price: 18000 },
-      { id: 28, name: "Rose Tea", cat: "Tea", price: 18000 },
-      { id: 29, name: "Strawberry Tea", cat: "Tea", price: 18000 },
-      { id: 30, name: "Milk Tea", cat: "Tea", price: 18000 },
-      { id: 31, name: "Matcha Latte", cat: "Special Matcha", price: 20000, note: "Tambah gula / non gula" },
-      { id: 32, name: "Strawberry Matcha", cat: "Special Matcha", price: 22000 },
-      { id: 33, name: "Cumulus Matcha", cat: "Special Matcha", price: 22000 },
-      { id: 34, name: "Rose Matcha", cat: "Special Matcha", price: 22000 },
-      { id: 35, name: "Caramel Matcha", cat: "Special Matcha", price: 22000 },
-      { id: 36, name: "Brown Sugar Matcha", cat: "Special Matcha", price: 22000 }
-    ];
-
-    const CATEGORIES = [
-      { label: "Semua", value: "Semua" },
-      { label: "Kopi", value: "Coffee" },
-      { label: "Non-Kopi", value: "Non-Coffee" },
-      { label: "Teh", value: "Tea" },
-      { label: "Matcha Spesial", value: "Special Matcha" },
-      { label: "Mocktail", value: "Mocktail" }
-    ];
-    let activeCategory = "Semua";
-    let cart = {};
-
-    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
-
-    function initQR() {
-      const qrContainer = document.getElementById("qrcodeLarge");
-      new QRCode(qrContainer, {
-        text: CATALOG_URL,
-        width: 240,
-        height: 240
-      });
-      qrContainer.removeAttribute("title");
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.Typed) {
+        new Typed(".typing-text", {
+            strings: [
+                "Pengembangan Web",
+                "Desain UI/UX",
+                "Pengembangan Frontend",
+                "Pengembangan Backend"
+            ],
+            loop: true,
+            typeSpeed: 60,
+            backSpeed: 30,
+            backDelay: 1000
+        });
     }
 
-    function renderTabs() {
-      const tabsEl = document.getElementById("categoryTabs");
-      tabsEl.innerHTML = CATEGORIES.map(category => `
-        <button class="tab ${category.value === activeCategory ? "active" : ""}" onclick="selectCategory('${category.value}')">${category.label}</button>
-      `).join("");
+    if (window.particlesJS) {
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 70, density: { enable: true, value_area: 800 } },
+                color: { value: "#555555" },
+                shape: { type: "circle" },
+                opacity: { value: 0.4 },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#777777",
+                    opacity: 0.35,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    out_mode: "out"
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            },
+            retina_detect: true
+        });
     }
 
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderTabs();
-      renderMenu();
-    }
+    const navLinks = document.querySelectorAll(".navbar a");
+    navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.forEach(function (item) {
+                item.classList.remove("active");
+            });
+            link.classList.add("active");
+        });
+    });
 
-    function renderMenu() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = MENUS.filter(item => {
-        const matchCat = activeCategory === "Semua" || item.cat === activeCategory;
-        const matchText = item.name.toLowerCase().includes(q) || (item.note || "").toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      document.getElementById("menuCount").textContent = `${filtered.length} minuman`;
-      const grid = document.getElementById("menuGrid");
-      if (!filtered.length) {
-        grid.innerHTML = `<p class="empty-state">Menu tidak ditemukan.</p>`;
-        return;
-      }
-
-      const categories = [
-        { value: "Coffee", label: "COFFEE", column: "left" },
-        { value: "Mocktail", label: "MOCKTAIL", column: "left" },
-        { value: "Non-Coffee", label: "NON-COFFEE", column: "right" },
-        { value: "Tea", label: "TEA", column: "right" },
-        { value: "Special Matcha", label: "SPECIALIS MATCHA", column: "right" }
-      ];
-      const renderCategory = category => {
-        const items = filtered.filter(item => item.cat === category.value);
-        if (!items.length) return "";
-        return `
-          <section class="menu-category" data-category="${category.value}">
-            <h3>${category.label}</h3>
-            <ul class="menu-list">
-              ${items.map(item => `
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <span class="menu-name">${item.name}</span>
-                    ${item.note ? `<small>${item.note}</small>` : ""}
-                  </div>
-                  <span class="price">${formatRp(item.price)}</span>
-                  <button class="add-btn" onclick="addToCart(${item.id})" aria-label="Tambah ${item.name} ke pesanan">+</button>
-                </li>
-              `).join("")}
-            </ul>
-          </section>
-        `;
-      };
-      grid.innerHTML = ["left", "right"].map(column => `
-        <div class="menu-column">
-          ${categories.filter(category => category.column === column).map(renderCategory).join("")}
-        </div>
-      `).join("");
-    }
-
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      updateCartBar();
-    }
-
-    function changeQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      updateCartBar();
-      renderCartItems();
-    }
-
-    function updateCartBar() {
-      let count = 0, total = 0;
-      for (const [id, qty] of Object.entries(cart)) {
-        const item = MENUS.find(m => m.id === Number(id));
-        if (item) {
-          count += qty;
-          total += item.price * qty;
-        }
-      }
-      document.getElementById("cartCount").textContent = `${count} item`;
-      document.getElementById("cartTotal").textContent = formatRp(total);
-    }
-
-    function openCartModal() {
-      renderCartItems();
-      document.getElementById("cartModal").classList.add("open");
-    }
-
-    function openQrModal() {
-      document.getElementById("qrModal").classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function renderCartItems() {
-      const list = document.getElementById("cartItemsList");
-      const entries = Object.entries(cart);
-      if (!entries.length) {
-        list.innerHTML = `<p class="empty-cart">Keranjang masih kosong. Pilih menu dulu ya.</p>`;
-        return;
-      }
-      list.innerHTML = entries.map(([id, qty]) => {
-        const item = MENUS.find(m => m.id === Number(id));
-        return `
-          <div class="cart-item">
-            <div>
-              <strong>${item.name}</strong><br />
-              <small class="item-subtotal">${formatRp(item.price * qty)}</small>
-            </div>
-            <div class="qty-controls">
-              <button onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${qty}</span>
-              <button onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function checkoutWhatsApp() {
-      const entries = Object.entries(cart);
-      if (!entries.length) {
-        alert("Tambahkan minimal 1 menu terlebih dahulu.");
-        return;
-      }
-      const tableNumberInput = document.getElementById("tableNumber");
-      const customerNameInput = document.getElementById("customerName");
-      const tableNumber = tableNumberInput.value.trim();
-      const customerName = customerNameInput.value.trim();
-      const validationMessage = document.getElementById("orderValidationMessage");
-      const missingFields = [];
-      if (!tableNumber) missingFields.push("nomor meja");
-      if (!customerName) missingFields.push("nama pemesan");
-      if (missingFields.length) {
-        validationMessage.textContent = `Silakan isi ${missingFields.join(" dan ")} terlebih dahulu.`;
-        validationMessage.hidden = false;
-        (tableNumber ? customerNameInput : tableNumberInput).focus();
-        return;
-      }
-      validationMessage.hidden = true;
-
-      const note = document.getElementById("orderNote").value.trim();
-      let lines = [
-        "Halo rose_streetcoffee, saya mau pesan:",
-        `Nomor meja: ${tableNumber}`,
-        `Atas nama: ${customerName}`
-      ];
-      let total = 0;
-
-      entries.forEach(([id, qty]) => {
-        const item = MENUS.find(m => m.id === Number(id));
-        const sub = item.price * qty;
-        total += sub;
-        lines.push(`- ${item.name} x${qty} (${formatRp(sub)})`);
-      });
-
-      lines.push(`Total: *${formatRp(total)}*`);
-      if (note) lines.push(`Catatan: ${note}`);
-
-      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
-    }
-
-    initQR();
-    renderTabs();
-    renderMenu();
-    updateCartBar();
+});
