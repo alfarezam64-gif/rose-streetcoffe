@@ -1,5 +1,5 @@
 // Ganti nomor WA (format 628xxxx) dan URL katalog sesuai toko Anda
-    const WA_NUMBER = "6283191997433";
+    const WA_NUMBER = "6285760705847";
     const MENUS = [
       { id: 1, name: "Americano", cat: "Coffee", price: 15000 },
       { id: 2, name: "Amer Peach", cat: "Coffee", price: 18000 },
