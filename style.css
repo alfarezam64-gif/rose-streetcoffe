@@ -1439,8 +1439,8 @@
       .menu-heading > div:first-child > p:last-child { font-size: 0.76rem; }
       .menu-search { position: static; width: 100%; }
       .menu-toolbar { display: block; }
-      .tabs { flex-wrap: wrap; overflow: visible; gap: 7px; padding-bottom: 7px; }
-      .tab { flex: 0 0 auto; min-height: 40px; padding: 9px 12px; font-size: 0.95rem; }
+      .tabs { flex-wrap: wrap; overflow: visible; gap: 4px; padding-bottom: 7px; }
+      .tab { flex: 0 0 auto; padding: 7px 9px; font-size: 0.69rem; }
       .menu-count { display: block; padding-bottom: 8px; font-size: 0.7rem; text-align: right; }
       #menuGrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .menu-column { display: contents; }
