@@ -11,6 +11,24 @@
 <body>
 
   <header class="site-header">
+    <div class="rose-decoration" aria-hidden="true">
+      <svg viewBox="0 0 80 110">
+        <path class="rose-stem" d="M40 43c-3 19 7 37 2 60" />
+        <path class="rose-leaf" d="M43 69c13-14 23-10 21-1-2 8-11 11-21 1Z" />
+        <path class="rose-leaf" d="M41 83c-12-13-22-9-20 0 2 8 11 10 20 0Z" />
+        <path class="rose-bloom" d="M40 49c-8-2-14-6-16-12-3-7 1-13 8-13 1-8 9-11 15-6 6-6 15-2 14 6 8 0 12 7 8 14-4 7-15 11-29 11Z" />
+        <path class="rose-detail" d="M33 36c-1-5 5-8 9-5 3-5 11-4 12 2 5 0 7 5 3 8-4 4-10 2-12-1-3 5-10 3-12-1" />
+      </svg>
+    </div>
+    <div class="rose-decoration rose-decoration-right" aria-hidden="true">
+      <svg viewBox="0 0 80 110">
+        <path class="rose-stem" d="M40 43c-3 19 7 37 2 60" />
+        <path class="rose-leaf" d="M43 69c13-14 23-10 21-1-2 8-11 11-21 1Z" />
+        <path class="rose-leaf" d="M41 83c-12-13-22-9-20 0 2 8 11 10 20 0Z" />
+        <path class="rose-bloom" d="M40 49c-8-2-14-6-16-12-3-7 1-13 8-13 1-8 9-11 15-6 6-6 15-2 14 6 8 0 12 7 8 14-4 7-15 11-29 11Z" />
+        <path class="rose-detail" d="M33 36c-1-5 5-8 9-5 3-5 11-4 12 2 5 0 7 5 3 8-4 4-10 2-12-1-3 5-10 3-12-1" />
+      </svg>
+    </div>
     <div class="container">
       <div class="top-bar">
         <a class="brand-wrap" href="#" aria-label="rose_streetcoffee">
@@ -26,10 +44,6 @@
             <a href="#categoryTabs">Kategori</a>
             <a href="#contact">Kontak</a>
         </nav>
-        <div class="header-actions">
-          <span class="open-status"><span class="status-dot"></span>Buka 19.00–00.00</span>
-            <button class="qr-btn" onclick="openQrModal()"><span aria-hidden="true">▦</span> QR Menu</button>
-        </div>
       </div>
     </div>
   </header>
@@ -44,7 +58,7 @@
         </div>
         <div class="menu-search">
           <span aria-hidden="true">⌕</span>
-          <input type="text" id="searchInput" placeholder="Cari Pesanan Anda..." oninput="renderMenu()" aria-label="Cari minuman" />
+          <input type="text" id="searchInput" placeholder="Cari Pesanan Anda..." oninput="renderMenu()" aria-label="Cari menu" />
         </div>
       </div>
       <div class="menu-toolbar">
@@ -61,14 +75,23 @@
       <div class="footer-contact">
         <span>Teman santai, malam hari kamu.</span>
         <span class="footer-contact-label">Hubungi kami</span>
-        <a class="instagram-link" href="https://www.instagram.com/rose_streetcoffee/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram rose_streetcoffee">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-            <circle cx="12" cy="12" r="4"></circle>
-            <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
-          </svg>
-          <span>rose_streetcoffee</span>
-        </a>
+        <div class="footer-contact-links">
+          <a class="instagram-link" href="https://www.instagram.com/rose_streetcoffee/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram rose_streetcoffee">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle class="instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+            <span>rose_streetcoffee</span>
+          </a>
+          <a class="maps-link" href="https://maps.app.goo.gl/dXxTW7kh6xtqv8rZ8?g_st=iw" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi Rose Street Coffee di Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+            <span>Lihat lokasi di Google Maps</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -79,20 +102,6 @@
       <strong><span id="cartCount">0 item</span><span class="cart-divider">•</span><span id="cartTotal">Rp 0</span></strong>
     </div>
     <button onclick="openCartModal()">Lihat Keranjang <span aria-hidden="true">→</span></button>
-  </div>
-
-  <!-- Modal QR Besar -->
-  <div class="modal-backdrop" id="qrModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>QR Menu</h3>
-        <button class="close-btn" onclick="closeModal('qrModal')">✕</button>
-      </div>
-      <div class="center-qr">
-        <div id="qrcodeLarge" role="img" aria-label="QR Menu"></div>
-        <button class="btn-outline" onclick="window.print()">Cetak QR / Halaman</button>
-      </div>
-    </div>
   </div>
 
   <!-- Modal Keranjang -->
@@ -110,12 +119,41 @@
         <input type="text" id="customerName" placeholder="Nama pemesan" autocomplete="name" required />
         <p class="form-error" id="orderValidationMessage" role="alert" hidden></p>
       </div>
-      <button class="wa-btn" onclick="checkoutWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+      <fieldset class="payment-method">
+        <legend>Metode pembayaran</legend>
+        <div class="payment-options">
+          <label class="payment-option selected">
+            <input type="radio" name="paymentMethod" value="cash" checked />
+            <span class="payment-option-copy">
+              <strong>Cash</strong>
+              <small>Bayar langsung di meja / kasir</small>
+            </span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="qris" />
+            <span class="payment-option-copy">
+              <strong>QRIS</strong>
+              <small>DANA atau aplikasi pembayaran lain</small>
+            </span>
+          </label>
+        </div>
+        <div class="payment-qr" id="paymentQrPanel" hidden>
+          <p>Scan QRIS dan masukkan total pesanan. Setelah membayar, screenshot bukti transaksi dan WAJIB kirimkan di chat WhatsApp saat memesan.</p>
+          <img src="assets/dana-qris.png" alt="QRIS pembayaran bisnis Rose Street Coffee" />
+          <a class="download-qr-btn" href="assets/dana-qris.png" download="qr-dana.png">Unduh QR</a>
+          <p class="download-qr-help">
+            <a href="assets/dana-qris.png" target="_blank" rel="noopener noreferrer">Buka gambar QR</a>
+          </p>
+          <label class="qris-confirmation">
+            <input type="checkbox" id="qrisProofReady" />
+            <span>Saya sudah membayar &amp; siap melampirkan screenshot bukti transfer di WhatsApp.</span>
+          </label>
+        </div>
+      </fieldset>
+      <button class="wa-btn" id="checkoutButton" onclick="checkoutWhatsApp()">Kirim Pesanan ke WhatsApp</button>
     </div>
   </div>
 
-  <!-- Library QR Code ringan via CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
