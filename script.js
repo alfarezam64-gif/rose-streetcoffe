@@ -242,6 +242,10 @@
           total += item.price * qty;
         }
       }
+      const cartBar = document.querySelector(".cart-bar");
+      const isEmpty = count === 0;
+      cartBar.classList.toggle("is-empty", isEmpty);
+      cartBar.setAttribute("aria-hidden", String(isEmpty));
       document.getElementById("cartCount").textContent = `${count} item`;
       document.getElementById("cartTotal").textContent = formatRp(total);
       document.getElementById("cartGrandTotal").textContent = formatRp(total);

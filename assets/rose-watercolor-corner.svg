@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <radialGradient id="rose-wash" cx="45%" cy="40%" r="65%">
+      <stop stop-color="#f8d7ce" stop-opacity=".7" />
+      <stop offset="1" stop-color="#edaaa6" stop-opacity=".16" />
+    </radialGradient>
+    <linearGradient id="petal" x1="-.15" y1=".1" x2=".95" y2=".95">
+      <stop stop-color="#f7c9bd" />
+      <stop offset=".48" stop-color="#e88983" />
+      <stop offset="1" stop-color="#c75c68" />
+    </linearGradient>
+    <linearGradient id="petal-light" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#ffe4d5" />
+      <stop offset=".58" stop-color="#f3a79d" />
+      <stop offset="1" stop-color="#d87578" />
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#8f9e69" />
+      <stop offset=".55" stop-color="#b6bc83" />
+      <stop offset="1" stop-color="#768b5c" />
+    </linearGradient>
+    <filter id="watercolor" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="7" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <g id="rose">
+      <ellipse cx="0" cy="0" rx="45" ry="40" fill="url(#rose-wash)" />
+      <g filter="url(#watercolor)" stroke="#ca6d70" stroke-opacity=".44" stroke-width="1.3">
+        <path d="M-1 28C-25 34-48 18-44-5c3-20 20-34 39-21 5-19 29-24 39-5 17 9 16 31 1 40 14 16-2 34-21 27-4 12-18 12-15-8Z" fill="url(#petal)" />
+        <path d="M-5 22C-31 18-38 1-27-15c9-13 24-10 30 4 2-20 21-26 31-12 9 13-1 26-14 28 14 8 8 24-5 25C3 31-2 28-5 22Z" fill="url(#petal-light)" />
+        <path d="M-4 17C-18 10-19-3-9-12 1-21 15-14 13-3c11-8 22 1 18 12-3 9-14 12-23 8-3 6-8 6-12 0Z" fill="#ec9690" />
+        <path d="M-2 8C-8 1-4-7 3-8c8-1 10 7 5 11 8 0 9 9 3 12-6 3-12-1-13-7" fill="#c95e68" fill-opacity=".72" />
+        <path d="M-30-5c8 2 13 8 14 15m-4-24c8 1 13 6 15 13m28-22c-3 8-9 13-17 15m31 8c-8-2-14 0-19 6" stroke="#fff0df" stroke-opacity=".68" stroke-linecap="round" />
+      </g>
+      <circle cx="1" cy="2" r="3" fill="#f1c47b" fill-opacity=".8" />
+    </g>
+  </defs>
+
+  <g stroke="#829364" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 8C44 28 68 51 77 82c9 32 2 59 25 86 13 16 29 27 46 39" stroke-width="3" />
+    <path d="M47 40c28-4 51-16 67-36m-42 77c-20-4-39-14-55-29m64 62c24-1 45-12 62-30m-48 79c-22-1-42-10-60-26m102 56c10-18 22-33 40-45" stroke-width="2.2" />
+  </g>
+
+  <g fill="url(#leaf)" stroke="#78885d" stroke-opacity=".65" stroke-width="1.2">
+    <path d="M73 40C51 17 32 16 17 22c9 19 29 27 56 18Z" />
+    <path d="M81 46c1-26 15-40 31-45 5 22-6 39-31 45Z" />
+    <path d="M61 65C39 51 22 52 7 61c14 16 32 19 54 4Z" />
+    <path d="M87 71c-3-22 7-38 21-48 10 20 4 37-21 48Z" />
+    <path d="M95 108c20-17 38-18 55-11-11 18-29 25-55 11Z" />
+    <path d="M99 118c2-24 14-38 31-45 6 21-3 38-31 45Z" />
+    <path d="M74 140c-22-14-40-12-55-2 14 17 33 19 55 2Z" />
+    <path d="M115 171c-4-23 5-39 19-50 11 20 6 37-19 50Z" />
+    <path d="M127 185c21-17 40-16 55-7-12 18-30 23-55 7Z" />
+    <path d="M148 208c2-22 14-36 29-43 7 20-2 36-29 43Z" />
+    <path d="M47 105c-18-17-35-20-51-14 10 19 27 26 51 14Z" />
+    <path d="M36 164c-17-19-34-23-50-19 8 21 24 29 50 19Z" />
+  </g>
+  <g stroke="#dce0bb" stroke-opacity=".72" stroke-width="1" stroke-linecap="round">
+    <path d="M20 24 69 41m46-39L82 43M10 62l49 3m47-40-18 42m44 31-37 10m19-57-17 51M19 140l53 2m64-21-19 47m63 17-52 2m39-42-17 48M-4 93l50 12m-48 44 38 15" />
+  </g>
+
+  <g opacity=".62">
+    <circle cx="83" cy="81" r="57" fill="url(#rose-wash)" />
+    <circle cx="171" cy="39" r="38" fill="url(#rose-wash)" />
+    <circle cx="32" cy="169" r="34" fill="url(#rose-wash)" />
+  </g>
+  <use href="#rose" transform="translate(83 80) scale(1.12)" />
+  <use href="#rose" transform="translate(171 39) scale(.72)" />
+  <use href="#rose" transform="translate(32 169) scale(.62)" />
+  <g fill="#e1ae65" fill-opacity=".78">
+    <circle cx="133" cy="42" r="4" />
+    <circle cx="124" cy="34" r="2.4" />
+    <circle cx="142" cy="34" r="2.8" />
+    <circle cx="19" cy="209" r="3" />
+    <circle cx="9" cy="201" r="2" />
+    <circle cx="28" cy="200" r="2.2" />
+  </g>
+</svg>

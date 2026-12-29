@@ -11,24 +11,8 @@
 <body>
 
   <header class="site-header">
-    <div class="rose-decoration" aria-hidden="true">
-      <svg viewBox="0 0 80 110">
-        <path class="rose-stem" d="M40 43c-3 19 7 37 2 60" />
-        <path class="rose-leaf" d="M43 69c13-14 23-10 21-1-2 8-11 11-21 1Z" />
-        <path class="rose-leaf" d="M41 83c-12-13-22-9-20 0 2 8 11 10 20 0Z" />
-        <path class="rose-bloom" d="M40 49c-8-2-14-6-16-12-3-7 1-13 8-13 1-8 9-11 15-6 6-6 15-2 14 6 8 0 12 7 8 14-4 7-15 11-29 11Z" />
-        <path class="rose-detail" d="M33 36c-1-5 5-8 9-5 3-5 11-4 12 2 5 0 7 5 3 8-4 4-10 2-12-1-3 5-10 3-12-1" />
-      </svg>
-    </div>
-    <div class="rose-decoration rose-decoration-right" aria-hidden="true">
-      <svg viewBox="0 0 80 110">
-        <path class="rose-stem" d="M40 43c-3 19 7 37 2 60" />
-        <path class="rose-leaf" d="M43 69c13-14 23-10 21-1-2 8-11 11-21 1Z" />
-        <path class="rose-leaf" d="M41 83c-12-13-22-9-20 0 2 8 11 10 20 0Z" />
-        <path class="rose-bloom" d="M40 49c-8-2-14-6-16-12-3-7 1-13 8-13 1-8 9-11 15-6 6-6 15-2 14 6 8 0 12 7 8 14-4 7-15 11-29 11Z" />
-        <path class="rose-detail" d="M33 36c-1-5 5-8 9-5 3-5 11-4 12 2 5 0 7 5 3 8-4 4-10 2-12-1-3 5-10 3-12-1" />
-      </svg>
-    </div>
+    <div class="rose-decoration" aria-hidden="true"></div>
+    <div class="rose-decoration rose-decoration-right" aria-hidden="true"></div>
     <div class="container">
       <div class="top-bar">
         <a class="brand-wrap" href="#" aria-label="rose_streetcoffee">
@@ -52,7 +36,6 @@
     <section class="menu-section" id="menuSection">
       <div class="menu-heading">
         <div>
-          <p class="eyebrow menu-eyebrow"><span></span> ROSE STREET COFFEE</p>
           <h2>Daftar Menu</h2>
           <p>Pilih menu favoritmu, lalu pesan melalui WhatsApp.</p>
         </div>
@@ -94,9 +77,10 @@
         </div>
       </div>
     </div>
+    <img class="footer-illustration" src="assets/gambar%20bawah%20web.jpeg" alt="" aria-hidden="true" />
   </footer>
 
-  <div class="cart-bar">
+  <div class="cart-bar is-empty" aria-hidden="true">
     <div class="cart-summary">
       <span class="cart-label">Pesanan Anda</span>
       <strong><span id="cartCount">0 item</span><span class="cart-divider">•</span><span id="cartTotal">Rp 0</span></strong>
@@ -137,14 +121,14 @@
             <input type="radio" name="paymentMethod" value="qris" />
             <span class="payment-option-copy">
               <strong>QRIS</strong>
-              <small>DANA atau aplikasi pembayaran lain</small>
+              <small>Scan dengan aplikasi yang mendukung QRIS</small>
             </span>
           </label>
         </div>
         <div class="payment-qr" id="paymentQrPanel" hidden>
           <p>Scan QRIS dan masukkan total pesanan. Setelah membayar, screenshot bukti transaksi dan WAJIB kirimkan di chat WhatsApp saat memesan.</p>
-          <img src="assets/dana-qris.png" alt="QRIS pembayaran bisnis Rose Street Coffee" />
-          <a class="download-qr-btn" href="assets/dana-qris.png" download="qr-dana.png">Unduh QR</a>
+          <img src="assets/dana-qris.png" alt="QRIS pembayaran Rose Street Coffee melalui Bukupay" />
+          <a class="download-qr-btn" href="assets/dana-qris.png" download="qr-rose-street-coffee.png">Unduh QR</a>
           <p class="download-qr-help">
             <a href="assets/dana-qris.png" target="_blank" rel="noopener noreferrer">Buka gambar QR</a>
           </p>
