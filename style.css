@@ -346,6 +346,13 @@
       border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
     }
+    .cart-grand-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0 4px;
+      font-size: 1rem;
+    }
     .item-subtotal, .empty-cart { color: var(--muted); }
     .empty-cart { font-size: 0.9rem; }
     .empty-state {
@@ -1432,8 +1439,8 @@
       .menu-heading > div:first-child > p:last-child { font-size: 0.76rem; }
       .menu-search { position: static; width: 100%; }
       .menu-toolbar { display: block; }
-      .tabs { flex-wrap: wrap; overflow: visible; gap: 4px; padding-bottom: 7px; }
-      .tab { flex: 0 0 auto; padding: 7px 9px; font-size: 0.69rem; }
+      .tabs { flex-wrap: wrap; overflow: visible; gap: 7px; padding-bottom: 7px; }
+      .tab { flex: 0 0 auto; min-height: 40px; padding: 9px 12px; font-size: 0.95rem; }
       .menu-count { display: block; padding-bottom: 8px; font-size: 0.7rem; text-align: right; }
       #menuGrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .menu-column { display: contents; }

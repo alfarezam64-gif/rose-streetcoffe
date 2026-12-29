@@ -244,6 +244,7 @@
       }
       document.getElementById("cartCount").textContent = `${count} item`;
       document.getElementById("cartTotal").textContent = formatRp(total);
+      document.getElementById("cartGrandTotal").textContent = formatRp(total);
     }
 
     function openCartModal() {
