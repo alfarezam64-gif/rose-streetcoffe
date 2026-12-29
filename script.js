@@ -61,8 +61,8 @@
 
     const CATEGORIES = [
       { label: "Semua", value: "Semua" },
-      { label: "Kopi", value: "Coffee" },
-      { label: "Non-Kopi", value: "Non-Coffee" },
+      { label: "Coffee", value: "Coffee" },
+      { label: "Non-Coffee", value: "Non-Coffee" },
       { label: "Teh", value: "Tea" },
       { label: "Matcha Spesial", value: "Special Matcha" },
       { label: "Mocktail", value: "Mocktail" },
