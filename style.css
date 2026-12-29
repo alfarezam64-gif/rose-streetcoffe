@@ -1440,7 +1440,7 @@
       .menu-search { position: static; width: 100%; }
       .menu-toolbar { display: block; }
       .tabs { flex-wrap: wrap; overflow: visible; gap: 4px; padding-bottom: 7px; }
-      .tab { flex: 0 0 auto; padding: 7px 9px; color: #000; font-size: 0.69rem; font-weight: 700; }
+      .tab { flex: 0 0 auto; padding: 7px 9px; font-size: 0.69rem; text-transform: uppercase; }
       .menu-count { display: block; padding-bottom: 8px; font-size: 0.7rem; text-align: right; }
       #menuGrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .menu-column { display: contents; }
